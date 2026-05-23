@@ -2,23 +2,19 @@
 
 import { useTasks } from "@/hooks/useTasks";
 import { useFocusTimer } from "@/hooks/useFocusTimer";
+import { isToday } from "@/lib/date";
 import StatCard from "@/components/StatCard";
 import TaskInput from "@/components/TaskInput";
 import TaskList from "@/components/TaskList";
 import Timer from "@/components/Timer";
 
 function getCompletedTodayCount(tasks: { completed: boolean; completedAt?: string }[]): number {
-  const today = new Date().toLocaleDateString();
-  return tasks.filter((t) => {
-    if (!t.completed || !t.completedAt) return false;
-    return new Date(t.completedAt).toLocaleDateString() === today;
-  }).length;
+  return tasks.filter((t) => t.completed && t.completedAt && isToday(t.completedAt)).length;
 }
 
 function getTodayFocusMinutes(sessions: { completedAt: string; durationMinutes: number }[]): number {
-  const today = new Date().toLocaleDateString();
   return sessions
-    .filter((s) => new Date(s.completedAt).toLocaleDateString() === today)
+    .filter((s) => isToday(s.completedAt))
     .reduce((sum, s) => sum + s.durationMinutes, 0);
 }
 
