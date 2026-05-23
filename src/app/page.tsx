@@ -1,9 +1,24 @@
+"use client";
+
+import { useTasks } from "@/hooks/useTasks";
 import StatCard from "@/components/StatCard";
 import TaskInput from "@/components/TaskInput";
 import TaskList from "@/components/TaskList";
 import Timer from "@/components/Timer";
 
+function getCompletedTodayCount(tasks: { completed: boolean; completedAt?: string }[]): number {
+  const today = new Date().toLocaleDateString();
+  return tasks.filter((t) => {
+    if (!t.completed || !t.completedAt) return false;
+    return new Date(t.completedAt).toLocaleDateString() === today;
+  }).length;
+}
+
 export default function Home() {
+  const { tasks, isLoaded, addTask, toggleTask, deleteTask } = useTasks();
+
+  const completedToday = isLoaded ? getCompletedTodayCount(tasks) : null;
+
   return (
     <div className="mx-auto max-w-2xl px-4 py-8">
       {/* 标题区域 */}
@@ -16,18 +31,22 @@ export default function Home() {
 
       {/* 统计卡片 */}
       <section className="mb-8 grid grid-cols-2 gap-4">
-        <StatCard label="今日完成任务" value={5} unit="个" />
-        <StatCard label="今日专注" value={125} unit="分钟" />
+        <StatCard
+          label="今日完成任务"
+          value={completedToday === null ? "—" : completedToday}
+          unit="个"
+        />
+        <StatCard label="今日专注" value="—" unit="分钟" />
       </section>
 
       {/* 添加任务 */}
       <section className="mb-6">
-        <TaskInput />
+        <TaskInput onAdd={addTask} />
       </section>
 
       {/* 任务列表 */}
       <section className="mb-8">
-        <TaskList />
+        <TaskList tasks={tasks} onToggle={toggleTask} onDelete={deleteTask} isLoaded={isLoaded} />
       </section>
 
       {/* 专注计时器 */}
