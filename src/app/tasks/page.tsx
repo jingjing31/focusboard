@@ -12,6 +12,9 @@ const FILTER_OPTIONS: { key: Filter; label: string }[] = [
   { key: "completed", label: "已完成" },
 ];
 
+const FILTER_BTN =
+  "rounded-lg px-4 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:outline-none";
+
 export default function TasksPage() {
   const { tasks, isLoaded, toggleTask, deleteTask } = useTasks();
   const [filter, setFilter] = useState<Filter>("all");
@@ -38,15 +41,16 @@ export default function TasksPage() {
       </p>
 
       {/* 筛选标签 */}
-      <div className="mt-6 mb-6 flex gap-2">
+      <div className="mt-6 mb-6 flex gap-2" role="group" aria-label="任务筛选">
         {FILTER_OPTIONS.map((opt) => (
           <button
             key={opt.key}
             onClick={() => setFilter(opt.key)}
-            className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
+            aria-pressed={filter === opt.key}
+            className={`${FILTER_BTN} ${
               filter === opt.key
                 ? "bg-zinc-900 text-white"
-                : "bg-white text-zinc-600 hover:bg-zinc-100 border border-zinc-200"
+                : "border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-100"
             }`}
           >
             {opt.label}

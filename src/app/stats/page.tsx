@@ -53,7 +53,7 @@ export default function StatsPage() {
       <h1 className="text-3xl font-bold tracking-tight text-zinc-900">专注统计</h1>
 
       {/* 概览卡片 */}
-      <section className="mt-6 grid grid-cols-3 gap-3">
+      <section className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
         <StatCard
           label="今日完成任务"
           value={completedToday === null ? "—" : completedToday}

@@ -16,6 +16,12 @@ function formatTime(totalSeconds: number): string {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
+const BTN_PRIMARY =
+  "rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800 focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:outline-none";
+
+const BTN_SECONDARY =
+  "rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:outline-none";
+
 export default function Timer({
   focusData,
   isLoaded,
@@ -70,26 +76,17 @@ export default function Timer({
       {/* 按钮区域 */}
       <div className="flex gap-3">
         {status === "idle" && (
-          <button
-            onClick={onStart}
-            className="rounded-lg bg-zinc-900 px-6 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800"
-          >
+          <button onClick={onStart} className={BTN_PRIMARY}>
             开始专注
           </button>
         )}
 
         {status === "running" && (
           <>
-            <button
-              onClick={onPause}
-              className="rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
-            >
+            <button onClick={onPause} className={BTN_SECONDARY}>
               暂停
             </button>
-            <button
-              onClick={onReset}
-              className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800"
-            >
+            <button onClick={onReset} className={BTN_PRIMARY}>
               重置
             </button>
           </>
@@ -97,26 +94,17 @@ export default function Timer({
 
         {status === "paused" && (
           <>
-            <button
-              onClick={onResume}
-              className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800"
-            >
+            <button onClick={onResume} className={BTN_PRIMARY}>
               继续
             </button>
-            <button
-              onClick={onReset}
-              className="rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
-            >
+            <button onClick={onReset} className={BTN_SECONDARY}>
               重置
             </button>
           </>
         )}
 
         {status === "completed" && (
-          <button
-            onClick={onStartNew}
-            className="rounded-lg bg-zinc-900 px-6 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800"
-          >
+          <button onClick={onStartNew} className={BTN_PRIMARY}>
             开始新的专注
           </button>
         )}
